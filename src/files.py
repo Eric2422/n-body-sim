@@ -161,7 +161,7 @@ class FileHandler:
             self.__output_io_wrapper.truncate(0)
 
     def retrieve_schema_resources(self, uri: str) -> referencing.Resource:
-        """Retrieve the resources need to valid the schema.
+        """Retrieve the resources needed to valid the schema.
 
         Parameters
         ----------
@@ -172,7 +172,7 @@ class FileHandler:
         Returns
         -------
         :class:`referencing.Resource`
-            The resources need to valid the schema.
+            The resources needed to valid the schema.
         """
         pathlib.Path = self.SCHEMA_DIR / uri
         contents = json.loads(pathlib.Path.read_text())
