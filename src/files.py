@@ -161,7 +161,7 @@ class FileHandler:
             self.__output_io_wrapper.truncate(0)
 
     def retrieve_schema_references(self, uri: str) -> referencing.Resource:
-        """Retrieve the reference schemas needed to validate with schema.
+        """Retrieve the reference schemas needed to validate with the schema.
 
         Parameters
         ----------
@@ -172,7 +172,7 @@ class FileHandler:
         Returns
         -------
         :class:`referencing.Resource`
-            The the reference schemas needed to validate with schema.
+            The reference schemas needed to validate with the schema.
         """
         pathlib.Path = self.SCHEMA_DIR / uri
         contents = json.loads(pathlib.Path.read_text())
