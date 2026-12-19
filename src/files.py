@@ -172,7 +172,7 @@ class FileHandler:
         Returns
         -------
         :class:`referencing.Resource`
-            The the reference schemas needed to validate with schema.
+            The reference schemas needed to validate with schema.
         """
         pathlib.Path = self.SCHEMA_DIR / uri
         contents = json.loads(pathlib.Path.read_text())
