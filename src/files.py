@@ -160,8 +160,8 @@ class FileHandler:
         else:
             self.__output_io_wrapper.truncate(0)
 
-    def retrieve_schema_resources(self, uri: str) -> referencing.Resource:
-        """Retrieve the resources needed to valid the schema.
+    def retrieve_schema_references(self, uri: str) -> referencing.Resource:
+        """Retrieve the reference schemas needed to validate with schema.
 
         Parameters
         ----------
@@ -172,7 +172,7 @@ class FileHandler:
         Returns
         -------
         :class:`referencing.Resource`
-            The resources needed to valid the schema.
+            The the reference schemas needed to validate with schema.
         """
         pathlib.Path = self.SCHEMA_DIR / uri
         contents = json.loads(pathlib.Path.read_text())
@@ -202,7 +202,7 @@ class FileHandler:
         schema_dict = self.SCHEMA if schema is None else schema
 
         # Create registry that retrieves all necessary files.
-        registry = referencing.Registry(retrieve=self.retrieve_schema_resources)
+        registry = referencing.Registry(retrieve=self.retrieve_schema_references)
 
         # Validate the input dict using the schema and registry.
         validator = jsonschema.Draft202012Validator(
