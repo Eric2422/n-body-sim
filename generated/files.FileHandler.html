@@ -207,16 +207,16 @@ Should be closed by <a class="reference internal" href="#files.FileHandler.clear
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="files.FileHandler.retrieve_schema_resources">
-<span class="sig-name descname"><span class="pre">retrieve_schema_resources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Resource</span></span></span><a class="headerlink" href="#files.FileHandler.retrieve_schema_resources" title="Link to this definition">¶</a></dt>
-<dd><p>Retrieve the resources needed to valid the schema.</p>
+<dt class="sig sig-object py" id="files.FileHandler.retrieve_schema_references">
+<span class="sig-name descname"><span class="pre">retrieve_schema_references</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Resource</span></span></span><a class="headerlink" href="#files.FileHandler.retrieve_schema_references" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieve the reference schemas needed to validate with schema.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>uri</strong> (<cite>str</cite>) -- The URI of the JSON file to read.
 The file will be assumed to be under <code class="xref py py-attr docutils literal notranslate"><span class="pre">SCHEMA_DIR</span></code>.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The resources needed to valid the schema.</p>
+<dd class="field-even"><p>The the reference schemas needed to validate with schema.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">referencing.Resource</span></code></p>
@@ -301,7 +301,7 @@ will have the same name as <code class="xref py py-attr docutils literal notrans
 <li class="toctree-l5"><a class="reference internal" href="#files.FileHandler.close_output_file"><code class="docutils literal notranslate"><span class="pre">FileHandler.close_output_file()</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#files.FileHandler.create_json_template"><code class="docutils literal notranslate"><span class="pre">FileHandler.create_json_template()</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#files.FileHandler.open_output_file"><code class="docutils literal notranslate"><span class="pre">FileHandler.open_output_file()</span></code></a></li>
-<li class="toctree-l5"><a class="reference internal" href="#files.FileHandler.retrieve_schema_resources"><code class="docutils literal notranslate"><span class="pre">FileHandler.retrieve_schema_resources()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#files.FileHandler.retrieve_schema_references"><code class="docutils literal notranslate"><span class="pre">FileHandler.retrieve_schema_references()</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#files.FileHandler.validate_input_dict"><code class="docutils literal notranslate"><span class="pre">FileHandler.validate_input_dict()</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#files.FileHandler.write_input_file"><code class="docutils literal notranslate"><span class="pre">FileHandler.write_input_file()</span></code></a></li>
 </ul>
