@@ -84,6 +84,18 @@ but will have a file extension of `.txt` instead.
 To run the simulation, type `python src/main.py input/<input filename>`.
 The filename should contain the file extension (i.e., `.json`).
 
+The simulation also saves an animation in `output/` using the input file's
+base name. GIF is the default. For MP4, install FFmpeg on your PATH and run:
+
+```shell
+python src/main.py input/sample.json --format mp4 --fps 30
+```
+
+Replace `sample.json` with your input filename. Both formats use one frame per
+recorded state, including the final state. By default the playback rate is
+`1 / time_step_size` frames per second. Use `--fps` with a positive number
+to change playback speed without changing the simulation.
+
 ## References
 
 References are given in the files where they are relevant,
