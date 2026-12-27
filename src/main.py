@@ -3,6 +3,8 @@ Can be run as ``__main__``.
 """
 
 
+import argparse
+import math
 from pathlib import Path
 import sys
 import typing
@@ -358,15 +360,25 @@ class Simulation:
 
 
 if __name__ == '__main__':
-    # Check if the user supplied a input file.
-    if len(sys.argv) < 2:
-        raise ValueError('Please enter the name of the input file.')
+    parser = argparse.ArgumentParser(description="Run an n-body simulation.")
+    parser.add_argument("input_file", help="JSON simulation input file")
+    parser.add_argument(
+        "--format", choices=("gif", "mp4"), default="gif",
+        help="Animation format (default: gif). MP4 requires FFmpeg."
+    )
+    parser.add_argument(
+        "--fps", type=float,
+        help="Playback frames per second (default: one per simulation step)."
+    )
+    args = parser.parse_args()
+    if args.fps is not None and (not math.isfinite(args.fps) or args.fps <= 0):
+        parser.error("--fps must be a finite positive number.")
 
     # Read the input file data and create particles based on it.
 
     # Attempt to read the input file.
     try:
-        file_handler = files.FileHandler(input_filepath=sys.argv[1])
+        file_handler = files.FileHandler(input_filepath=args.input_file)
 
     except OSError:
         raise OSError(
@@ -414,7 +426,7 @@ if __name__ == '__main__':
         time_step_size=simulation.time_step_size
     )
 
-    input_path = Path(sys.argv[1])
-    plot.save_to_file(files.FileHandler.OUTPUT_DIR /
-                      (input_path.stem + ".gif"))
+    input_path = Path(args.input_file)
+    output_path = files.FileHandler.OUTPUT_DIR / f"{input_path.stem}.{args.format}"
+    plot.save_to_file(output_path, fps=args.fps)
     plot.show()

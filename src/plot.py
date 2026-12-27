@@ -39,7 +39,7 @@ class Plot:
         The data frame that the plot will read and display as an animation.
     `PLOT` : :class:`matplotlib.lines.Line2D`
         The plot created internally.
-    `FPS` : `int`
+    `FPS` : `float`
         The number of frames per second that the animation runs at.
     `PLOT_ANIMATION` : :class:`matplotlib.lines.Line2D`
         The animation of :attr:`PLOT`.
@@ -104,20 +104,17 @@ class Plot:
         )
         ax.set_zlabel('z (m)')  # type: ignore
 
-        self.FPS = round(1 / time_step_size)
+        self.FPS = 1 / time_step_size
+        self._particle_count = len(initial_data)
 
         # The animation runs at real speed.
         self.PLOT_ANIMATION = animation.FuncAnimation(
             fig,
             self.update,
-            # Convert from seconds to milliseconds.
-            interval=time_step_size / 1000,
+            frames=len(data_frame) // self._particle_count,
+            interval=time_step_size * 1000,
             blit=True,
-            cache_frame_data=False,
-            # Remove duplicate times from the number of frames.
-            save_count=math.floor(
-                data_frame['t'].size / data_frame[data_frame['t'] == 0].size
-            )
+            cache_frame_data=False
         )
 
     def update(self, num: int) -> tuple[matplotlib.lines.Line2D]:
@@ -135,16 +132,9 @@ class Plot:
         tuple[:class:`matplotlib.lines.Line2D`]
             A tuple containing the artists used to update the plot.
         """
-        # The particles are flattened into a single data frame,
-        # so the end index will be two after the start index.
-        start_index = num * len(self.DATA_FRAME[self.DATA_FRAME['t'] == 0])
-        end_index = start_index + 2
-
-        # Stop the function from going out of bounds.
-        if end_index > len(self.DATA_FRAME):
-            return self.PLOT,
-
-        data = self.DATA_FRAME.loc[start_index: end_index]
+        # The simulation appends one row per particle at each time step.
+        start = num * self._particle_count
+        data = self.DATA_FRAME.iloc[start:start + self._particle_count]
 
         self.PLOT.set_data(data.x, data.y)
         self.PLOT.set_3d_properties(data.z)  # type: ignore
@@ -155,25 +145,31 @@ class Plot:
         """Display this plot and run the animation."""
         plt.show()
 
-    def save_to_file(self, file: str | Path) -> None:
-        """Save the plot as a GIF file with the given name. The filename
-        will be resolved using :attr:`files.FileHandler.OUTPUT_DIR`,
-        i.e., the GIF will be saved under the same directory as the text
-        files.
+    def save_to_file(
+        self, file: str | Path, *, fps: float | None = None
+    ) -> None:
+        """Save one frame per simulation state as a GIF or MP4.
 
-        Parameters
-        ----------
-        `filename` : `str` | `pathlib.Path`
-            The filename that the GIF will be saved to.
-
-        Raises
-        ------
-        ValueError
-            If the file filepath does not end with ``.gif``.
+        The file extension selects the writer. MP4 requires FFmpeg.
+        By default, playback follows the simulation time step. Set
+        ``fps`` to change playback speed without skipping any frames.
         """
-        filepath = Path(file) if type(file) != Path else file
+        suffix = Path(file).suffix.lower()
+        if fps is None:
+            fps = self.FPS
+        if not math.isfinite(fps) or fps <= 0:
+            raise ValueError("FPS must be a finite positive number.")
 
-        if filepath.suffix != ".gif":
-            raise ValueError("Currently only GIFs are supported.")
+        if suffix == ".gif":
+            writer = "pillow"
+        elif suffix == ".mp4":
+            if not animation.writers.is_available("ffmpeg"):
+                raise RuntimeError(
+                    "MP4 export requires FFmpeg. Install it on PATH "
+                    "or use GIF output instead."
+                )
+            writer = "ffmpeg"
+        else:
+            raise ValueError("Expected a .gif or .mp4 file.")
 
-        self.PLOT_ANIMATION.save(file, writer="pillow")
+        self.PLOT_ANIMATION.save(file, writer=writer, fps=fps)
